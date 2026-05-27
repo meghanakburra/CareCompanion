@@ -177,6 +177,23 @@ export default function CallPage() {
         </div>
       )}
 
+      {/* Empty State */}
+      {contacts.length === 0 && (
+        <div
+          data-testid="text-empty-contacts"
+          className="flex flex-col items-center justify-center text-center py-20 px-4"
+        >
+          <div className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-6">
+            <Phone size={44} className="text-primary/50" />
+          </div>
+          <p className="text-[22px] font-semibold text-muted-foreground leading-relaxed">
+            No contacts added yet.{" "}
+            <br />
+            Tap the button above to add your first contact!
+          </p>
+        </div>
+      )}
+
       {/* Contacts List */}
       <div className="space-y-4">
         {contacts.map(contact => (
