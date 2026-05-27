@@ -19,16 +19,11 @@ type Contact = {
   colorIndex: number;
 };
 
-const DEFAULT_CONTACTS: Contact[] = [
-  { id: 1, name: "Michael", relation: "Son", phone: "555-100-2000", colorIndex: 0 },
-  { id: 2, name: "Sarah", relation: "Daughter", phone: "555-100-3000", colorIndex: 1 },
-  { id: 3, name: "David", relation: "Grandson", phone: "555-100-4000", colorIndex: 2 },
-  { id: 4, name: "Dr. Jenkins", relation: "Doctor", phone: "555-100-5000", colorIndex: 3 },
-];
+const DEFAULT_CONTACTS: Contact[] = [];
 
 function loadContacts(): Contact[] {
   try {
-    const stored = localStorage.getItem("carecompanion_contacts");
+    const stored = localStorage.getItem("carecompanion_contacts_v2");
     if (stored) return JSON.parse(stored) as Contact[];
   } catch {
   }
@@ -37,7 +32,7 @@ function loadContacts(): Contact[] {
 
 function saveContacts(contacts: Contact[]) {
   try {
-    localStorage.setItem("carecompanion_contacts", JSON.stringify(contacts));
+    localStorage.setItem("carecompanion_contacts_v2", JSON.stringify(contacts));
   } catch {
   }
 }
