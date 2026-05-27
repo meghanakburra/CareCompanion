@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Pill, Check, Clock, Plus, X } from "lucide-react";
+import { Pill, Check, Clock, Plus, X, Trash2 } from "lucide-react";
 
 const MED_COLORS = [
   "bg-blue-100 text-blue-800 border-blue-200",
@@ -49,6 +49,10 @@ export default function MedicationsPage() {
     setMeds(prev => prev.map(m => m.id === id ? { ...m, taken: !m.taken } : m));
   };
 
+  function handleDelete(id: number) {
+    setMeds(prev => prev.filter(m => m.id !== id));
+  }
+
   function handleSave() {
     if (!name.trim()) { setError("Please enter a medication name."); return; }
     if (!dosage.trim()) { setError("Please enter a dosage."); return; }
@@ -64,11 +68,7 @@ export default function MedicationsPage() {
     };
 
     setMeds(prev => [...prev, newMed]);
-    setName("");
-    setDosage("");
-    setTime("");
-    setError("");
-    setShowForm(false);
+    handleCancel();
   }
 
   function handleCancel() {
@@ -83,9 +83,8 @@ export default function MedicationsPage() {
   const completed = meds.filter(m => m.taken);
 
   return (
-    <div className="p-6 max-w-md mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <header className="mb-8">
-        <h1 className="text-3xl font-bold text-primary mb-2">My Medications</h1>
+    <div className="p-6 max-w-md mx-auto animate-in fade-in slide-in-from-bottom-3 duration-300">
+      <header className="mb-6">
         <p className="text-[20px] text-muted-foreground font-medium">
           {meds.length === 0 ? "No medications scheduled yet." : `${pending.length} left to take today.`}
         </p>
@@ -103,23 +102,23 @@ export default function MedicationsPage() {
 
       {/* Add Medication Form Modal */}
       {showForm && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 backdrop-blur-sm">
-          <div className="w-full max-w-md bg-background rounded-t-3xl p-6 pb-10 shadow-2xl animate-in slide-in-from-bottom-8 duration-300">
-            <div className="flex items-center justify-between mb-6">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 backdrop-blur-sm">
+          <div className="w-full max-w-md bg-background rounded-t-[2rem] p-6 pb-10 shadow-2xl animate-in slide-in-from-bottom-6 duration-250">
+            <div className="flex items-center justify-between mb-7">
               <h2 className="text-[28px] font-bold text-primary">New Medication</h2>
               <button
                 data-testid="button-close-med-form"
                 onClick={handleCancel}
-                className="w-12 h-12 rounded-full bg-muted flex items-center justify-center active:scale-95 transition-transform"
+                className="w-11 h-11 rounded-full bg-muted flex items-center justify-center active:scale-90 transition-transform"
                 aria-label="Close"
               >
-                <X size={24} />
+                <X size={22} />
               </button>
             </div>
 
-            <div className="space-y-5">
+            <div className="space-y-4">
               <div>
-                <label htmlFor="med-name" className="block text-[20px] font-bold text-foreground mb-2">
+                <label htmlFor="med-name" className="block text-[19px] font-bold text-foreground mb-2">
                   Medication Name
                 </label>
                 <input
@@ -129,12 +128,12 @@ export default function MedicationsPage() {
                   value={name}
                   onChange={e => setName(e.target.value)}
                   placeholder="e.g. Lisinopril"
-                  className="w-full text-[22px] font-medium border-2 border-border rounded-2xl px-5 py-4 bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors"
+                  className="w-full text-[21px] font-medium border-2 border-border rounded-2xl px-5 py-[14px] bg-muted/30 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:bg-white transition-all"
                 />
               </div>
 
               <div>
-                <label htmlFor="med-dosage" className="block text-[20px] font-bold text-foreground mb-2">
+                <label htmlFor="med-dosage" className="block text-[19px] font-bold text-foreground mb-2">
                   Dosage
                 </label>
                 <input
@@ -144,12 +143,12 @@ export default function MedicationsPage() {
                   value={dosage}
                   onChange={e => setDosage(e.target.value)}
                   placeholder="e.g. 10 mg"
-                  className="w-full text-[22px] font-medium border-2 border-border rounded-2xl px-5 py-4 bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors"
+                  className="w-full text-[21px] font-medium border-2 border-border rounded-2xl px-5 py-[14px] bg-muted/30 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:bg-white transition-all"
                 />
               </div>
 
               <div>
-                <label htmlFor="med-time" className="block text-[20px] font-bold text-foreground mb-2">
+                <label htmlFor="med-time" className="block text-[19px] font-bold text-foreground mb-2">
                   Time
                 </label>
                 <input
@@ -159,23 +158,32 @@ export default function MedicationsPage() {
                   value={time}
                   onChange={e => setTime(e.target.value)}
                   placeholder="e.g. 8:00 AM"
-                  className="w-full text-[22px] font-medium border-2 border-border rounded-2xl px-5 py-4 bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors"
+                  className="w-full text-[21px] font-medium border-2 border-border rounded-2xl px-5 py-[14px] bg-muted/30 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:bg-white transition-all"
                 />
               </div>
 
               {error && (
-                <p data-testid="text-med-form-error" className="text-[18px] font-semibold text-destructive">
+                <p data-testid="text-med-form-error" className="text-[18px] font-semibold text-destructive px-1">
                   {error}
                 </p>
               )}
 
-              <button
-                data-testid="button-save-medication"
-                onClick={handleSave}
-                className="w-full bg-primary text-primary-foreground rounded-2xl py-5 text-[24px] font-bold active:scale-95 transition-transform shadow-md mt-2"
-              >
-                Save Medication
-              </button>
+              <div className="flex gap-3 pt-2">
+                <button
+                  data-testid="button-cancel-medication"
+                  onClick={handleCancel}
+                  className="flex-1 border-2 border-border rounded-2xl py-4 text-[20px] font-bold text-foreground active:scale-95 transition-transform bg-muted/40"
+                >
+                  Cancel
+                </button>
+                <button
+                  data-testid="button-save-medication"
+                  onClick={handleSave}
+                  className="flex-[2] bg-primary text-primary-foreground rounded-2xl py-4 text-[20px] font-bold active:scale-95 transition-transform shadow-md"
+                >
+                  Save Medication
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -202,34 +210,44 @@ export default function MedicationsPage() {
       <div className="space-y-8">
         {pending.length > 0 && (
           <section>
-            <h2 className="text-[24px] font-bold text-primary mb-4 flex items-center gap-2">
-              <Clock size={28} className="text-accent" />
+            <h2 className="text-[22px] font-bold text-primary mb-4 flex items-center gap-2">
+              <Clock size={26} className="text-accent" />
               To Take
             </h2>
-            <div className="space-y-4">
+            <div className="space-y-3">
               {pending.map(med => (
                 <div
                   key={med.id}
-                  className="bg-white rounded-3xl p-5 border-2 border-border shadow-sm flex items-center gap-4"
+                  className="bg-gradient-to-br from-white to-muted/20 rounded-3xl p-5 border-2 border-border/60 shadow-sm flex items-center gap-4 transition-all duration-200"
                   data-testid={`card-med-${med.id}`}
                 >
-                  <div className={`p-4 rounded-2xl border-2 ${MED_COLORS[med.colorIndex % MED_COLORS.length]}`}>
-                    <Pill size={36} />
+                  <div className={`p-4 rounded-2xl border-2 shrink-0 ${MED_COLORS[med.colorIndex % MED_COLORS.length]}`}>
+                    <Pill size={34} />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h3 className="text-[24px] font-bold text-primary truncate">{med.name}</h3>
-                    <p className="text-[18px] text-muted-foreground font-medium">{med.dosage}</p>
-                    <div className="text-[20px] font-bold text-primary mt-1">{med.time}</div>
+                    <h3 className="text-[22px] font-bold text-primary truncate">{med.name}</h3>
+                    <p className="text-[17px] text-muted-foreground font-medium">{med.dosage}</p>
+                    <div className="text-[19px] font-bold text-primary mt-1">{med.time}</div>
                   </div>
-                  <button
-                    onClick={() => toggleTaken(med.id)}
-                    className="shrink-0 w-[80px] h-[80px] rounded-full border-4 border-border flex flex-col items-center justify-center bg-gray-50 text-muted-foreground active:scale-95 transition-all"
-                    data-testid={`button-take-${med.id}`}
-                    aria-label={`Mark ${med.name} as taken`}
-                  >
-                    <Check size={32} strokeWidth={3} className="mb-1" />
-                    <span className="text-[14px] font-bold">Take</span>
-                  </button>
+                  <div className="flex flex-col items-center gap-2 shrink-0">
+                    <button
+                      onClick={() => handleDelete(med.id)}
+                      data-testid={`button-delete-med-${med.id}`}
+                      aria-label={`Delete ${med.name}`}
+                      className="w-9 h-9 rounded-xl flex items-center justify-center text-muted-foreground hover:text-destructive hover:bg-destructive/10 active:scale-90 transition-all"
+                    >
+                      <Trash2 size={18} />
+                    </button>
+                    <button
+                      onClick={() => toggleTaken(med.id)}
+                      className="w-[68px] h-[68px] rounded-full border-4 border-border flex flex-col items-center justify-center bg-gray-50 text-muted-foreground active:scale-95 transition-all"
+                      data-testid={`button-take-${med.id}`}
+                      aria-label={`Mark ${med.name} as taken`}
+                    >
+                      <Check size={28} strokeWidth={3} className="mb-0.5" />
+                      <span className="text-[13px] font-bold">Take</span>
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -238,32 +256,42 @@ export default function MedicationsPage() {
 
         {completed.length > 0 && (
           <section>
-            <h2 className="text-[24px] font-bold text-emerald-700 mb-4 flex items-center gap-2">
-              <Check size={28} />
+            <h2 className="text-[22px] font-bold text-emerald-700 mb-4 flex items-center gap-2">
+              <Check size={26} />
               Already Taken
             </h2>
-            <div className="space-y-4">
+            <div className="space-y-3">
               {completed.map(med => (
                 <div
                   key={med.id}
-                  className="bg-emerald-50/50 rounded-3xl p-5 border-2 border-emerald-100 flex items-center gap-4 opacity-75"
+                  className="bg-gradient-to-br from-emerald-50 to-emerald-50/30 rounded-3xl p-5 border-2 border-emerald-100 flex items-center gap-4 opacity-80"
                   data-testid={`card-med-taken-${med.id}`}
                 >
-                  <div className="p-4 rounded-2xl border-2 bg-emerald-100 text-emerald-700 border-emerald-200">
-                    <Pill size={36} />
+                  <div className="p-4 rounded-2xl border-2 bg-emerald-100 text-emerald-700 border-emerald-200 shrink-0">
+                    <Pill size={34} />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h3 className="text-[24px] font-bold text-emerald-900 truncate line-through">{med.name}</h3>
-                    <div className="text-[18px] font-bold text-emerald-700 mt-1">Taken at {med.time}</div>
+                    <h3 className="text-[22px] font-bold text-emerald-900 truncate line-through">{med.name}</h3>
+                    <div className="text-[17px] font-bold text-emerald-700 mt-1">Taken at {med.time}</div>
                   </div>
-                  <button
-                    onClick={() => toggleTaken(med.id)}
-                    className="shrink-0 w-[80px] h-[80px] rounded-full bg-emerald-100 text-emerald-700 flex flex-col items-center justify-center active:scale-95 transition-all"
-                    data-testid={`button-undo-${med.id}`}
-                    aria-label={`Undo taking ${med.name}`}
-                  >
-                    <Check size={36} strokeWidth={4} />
-                  </button>
+                  <div className="flex flex-col items-center gap-2 shrink-0">
+                    <button
+                      onClick={() => handleDelete(med.id)}
+                      data-testid={`button-delete-taken-${med.id}`}
+                      aria-label={`Delete ${med.name}`}
+                      className="w-9 h-9 rounded-xl flex items-center justify-center text-emerald-400 hover:text-destructive hover:bg-destructive/10 active:scale-90 transition-all"
+                    >
+                      <Trash2 size={18} />
+                    </button>
+                    <button
+                      onClick={() => toggleTaken(med.id)}
+                      className="w-[68px] h-[68px] rounded-full bg-emerald-100 text-emerald-700 flex flex-col items-center justify-center active:scale-95 transition-all"
+                      data-testid={`button-undo-${med.id}`}
+                      aria-label={`Undo taking ${med.name}`}
+                    >
+                      <Check size={32} strokeWidth={4} />
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
