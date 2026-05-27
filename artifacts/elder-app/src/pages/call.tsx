@@ -39,16 +39,33 @@ export default function CallPage() {
   const [name, setName] = useState("");
   const [relation, setRelation] = useState("");
   const [phone, setPhone] = useState("");
-  const [error, setError] = useState("");
+  const [nameError, setNameError] = useState("");
+  const [relationError, setRelationError] = useState("");
+  const [phoneError, setPhoneError] = useState("");
 
   useEffect(() => {
     saveContacts(contacts);
   }, [contacts]);
 
+  function isValidPhone(value: string) {
+    const digits = value.replace(/\D/g, "");
+    return digits.length === 10;
+  }
+
   function handleSave() {
-    if (!name.trim()) { setError("Please enter a name."); return; }
-    if (!relation.trim()) { setError("Please enter a relationship."); return; }
-    if (!phone.trim()) { setError("Please enter a phone number."); return; }
+    let valid = true;
+    if (!name.trim()) { setNameError("Please enter a name."); valid = false; } else setNameError("");
+    if (!relation.trim()) { setRelationError("Please enter a relationship."); valid = false; } else setRelationError("");
+    if (!phone.trim()) {
+      setPhoneError("Please enter a valid 10-digit phone number (e.g., 123-456-7890)");
+      valid = false;
+    } else if (!isValidPhone(phone)) {
+      setPhoneError("Please enter a valid 10-digit phone number (e.g., 123-456-7890)");
+      valid = false;
+    } else {
+      setPhoneError("");
+    }
+    if (!valid) return;
 
     const newContact: Contact = {
       id: Date.now(),
@@ -66,7 +83,9 @@ export default function CallPage() {
     setName("");
     setRelation("");
     setPhone("");
-    setError("");
+    setNameError("");
+    setRelationError("");
+    setPhoneError("");
     setShowForm(false);
   }
 
@@ -118,10 +137,11 @@ export default function CallPage() {
                   data-testid="input-contact-name"
                   type="text"
                   value={name}
-                  onChange={e => setName(e.target.value)}
+                  onChange={e => { setName(e.target.value); setNameError(""); }}
                   placeholder="e.g. Mary"
-                  className="w-full text-[21px] font-medium border-2 border-border rounded-2xl px-5 py-[14px] bg-muted/30 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:bg-white transition-all"
+                  className={`w-full text-[21px] font-medium border-2 rounded-2xl px-5 py-[14px] bg-muted/30 text-foreground placeholder:text-muted-foreground focus:outline-none focus:bg-white transition-all ${nameError ? "border-destructive focus:border-destructive" : "border-border focus:border-primary"}`}
                 />
+                {nameError && <p className="text-[17px] font-semibold text-destructive mt-1.5 px-1">{nameError}</p>}
               </div>
 
               <div>
@@ -133,10 +153,11 @@ export default function CallPage() {
                   data-testid="input-contact-relation"
                   type="text"
                   value={relation}
-                  onChange={e => setRelation(e.target.value)}
+                  onChange={e => { setRelation(e.target.value); setRelationError(""); }}
                   placeholder="e.g. Daughter"
-                  className="w-full text-[21px] font-medium border-2 border-border rounded-2xl px-5 py-[14px] bg-muted/30 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:bg-white transition-all"
+                  className={`w-full text-[21px] font-medium border-2 rounded-2xl px-5 py-[14px] bg-muted/30 text-foreground placeholder:text-muted-foreground focus:outline-none focus:bg-white transition-all ${relationError ? "border-destructive focus:border-destructive" : "border-border focus:border-primary"}`}
                 />
+                {relationError && <p className="text-[17px] font-semibold text-destructive mt-1.5 px-1">{relationError}</p>}
               </div>
 
               <div>
@@ -148,17 +169,16 @@ export default function CallPage() {
                   data-testid="input-contact-phone"
                   type="tel"
                   value={phone}
-                  onChange={e => setPhone(e.target.value)}
-                  placeholder="e.g. 555-123-4567"
-                  className="w-full text-[21px] font-medium border-2 border-border rounded-2xl px-5 py-[14px] bg-muted/30 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:bg-white transition-all"
+                  onChange={e => { setPhone(e.target.value); setPhoneError(""); }}
+                  placeholder="e.g. 123-456-7890"
+                  className={`w-full text-[21px] font-medium border-2 rounded-2xl px-5 py-[14px] bg-muted/30 text-foreground placeholder:text-muted-foreground focus:outline-none focus:bg-white transition-all ${phoneError ? "border-destructive focus:border-destructive" : "border-border focus:border-primary"}`}
                 />
+                {phoneError && (
+                  <p data-testid="text-phone-error" className="text-[17px] font-semibold text-destructive mt-1.5 px-1">
+                    {phoneError}
+                  </p>
+                )}
               </div>
-
-              {error && (
-                <p data-testid="text-form-error" className="text-[18px] font-semibold text-destructive px-1">
-                  {error}
-                </p>
-              )}
 
               <div className="flex gap-3 pt-2">
                 <button
