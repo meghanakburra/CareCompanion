@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Elder Accessibility App"
+version = "1.0.0"
+id = "artifacts/elder-app"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 26011
+
+[services.development]
+run = "pnpm --filter @workspace/elder-app run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/elder-app", "run", "build" ]
+publicDir = "artifacts/elder-app/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "26011"
+BASE_PATH = "/"
