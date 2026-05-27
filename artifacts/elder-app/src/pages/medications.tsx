@@ -39,7 +39,9 @@ export default function MedicationsPage() {
   const [name, setName] = useState("");
   const [dosage, setDosage] = useState("");
   const [time, setTime] = useState("");
-  const [error, setError] = useState("");
+  const [nameError, setNameError] = useState("");
+  const [dosageError, setDosageError] = useState("");
+  const [timeError, setTimeError] = useState("");
 
   useEffect(() => {
     saveMeds(meds);
@@ -53,16 +55,46 @@ export default function MedicationsPage() {
     setMeds(prev => prev.filter(m => m.id !== id));
   }
 
+  function formatTime(raw: string): string {
+    if (!raw) return "";
+    const [h, m] = raw.split(":");
+    const hour = parseInt(h, 10);
+    const suffix = hour >= 12 ? "PM" : "AM";
+    const display = hour % 12 === 0 ? 12 : hour % 12;
+    return `${display}:${m} ${suffix}`;
+  }
+
   function handleSave() {
-    if (!name.trim()) { setError("Please enter a medication name."); return; }
-    if (!dosage.trim()) { setError("Please enter a dosage."); return; }
-    if (!time.trim()) { setError("Please enter a time."); return; }
+    let valid = true;
+
+    if (!name.trim() || !/[a-zA-Z]/.test(name)) {
+      setNameError("Please enter a valid medication name (must contain letters).");
+      valid = false;
+    } else {
+      setNameError("");
+    }
+
+    if (!dosage.trim() || !/\d/.test(dosage)) {
+      setDosageError("Please enter a valid dosage that includes a number (e.g., 10 mg).");
+      valid = false;
+    } else {
+      setDosageError("");
+    }
+
+    if (!time.trim()) {
+      setTimeError("Please select a time.");
+      valid = false;
+    } else {
+      setTimeError("");
+    }
+
+    if (!valid) return;
 
     const newMed: Medication = {
       id: Date.now(),
       name: name.trim(),
       dosage: dosage.trim(),
-      time: time.trim(),
+      time: formatTime(time),
       taken: false,
       colorIndex: meds.length % MED_COLORS.length,
     };
@@ -75,7 +107,9 @@ export default function MedicationsPage() {
     setName("");
     setDosage("");
     setTime("");
-    setError("");
+    setNameError("");
+    setDosageError("");
+    setTimeError("");
     setShowForm(false);
   }
 
@@ -126,10 +160,13 @@ export default function MedicationsPage() {
                   data-testid="input-med-name"
                   type="text"
                   value={name}
-                  onChange={e => setName(e.target.value)}
+                  onChange={e => { setName(e.target.value); setNameError(""); }}
                   placeholder="e.g. Lisinopril"
-                  className="w-full text-[21px] font-medium border-2 border-border rounded-2xl px-5 py-[14px] bg-muted/30 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:bg-white transition-all"
+                  className={`w-full text-[21px] font-medium border-2 rounded-2xl px-5 py-[14px] bg-muted/30 text-foreground placeholder:text-muted-foreground focus:outline-none focus:bg-white transition-all ${nameError ? "border-destructive focus:border-destructive" : "border-border focus:border-primary"}`}
                 />
+                {nameError && (
+                  <p data-testid="text-med-name-error" className="text-[17px] font-semibold text-destructive mt-1.5 px-1">{nameError}</p>
+                )}
               </div>
 
               <div>
@@ -141,10 +178,13 @@ export default function MedicationsPage() {
                   data-testid="input-med-dosage"
                   type="text"
                   value={dosage}
-                  onChange={e => setDosage(e.target.value)}
+                  onChange={e => { setDosage(e.target.value); setDosageError(""); }}
                   placeholder="e.g. 10 mg"
-                  className="w-full text-[21px] font-medium border-2 border-border rounded-2xl px-5 py-[14px] bg-muted/30 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:bg-white transition-all"
+                  className={`w-full text-[21px] font-medium border-2 rounded-2xl px-5 py-[14px] bg-muted/30 text-foreground placeholder:text-muted-foreground focus:outline-none focus:bg-white transition-all ${dosageError ? "border-destructive focus:border-destructive" : "border-border focus:border-primary"}`}
                 />
+                {dosageError && (
+                  <p data-testid="text-med-dosage-error" className="text-[17px] font-semibold text-destructive mt-1.5 px-1">{dosageError}</p>
+                )}
               </div>
 
               <div>
@@ -154,19 +194,15 @@ export default function MedicationsPage() {
                 <input
                   id="med-time"
                   data-testid="input-med-time"
-                  type="text"
+                  type="time"
                   value={time}
-                  onChange={e => setTime(e.target.value)}
-                  placeholder="e.g. 8:00 AM"
-                  className="w-full text-[21px] font-medium border-2 border-border rounded-2xl px-5 py-[14px] bg-muted/30 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:bg-white transition-all"
+                  onChange={e => { setTime(e.target.value); setTimeError(""); }}
+                  className={`w-full text-[21px] font-medium border-2 rounded-2xl px-5 py-[14px] bg-muted/30 text-foreground focus:outline-none focus:bg-white transition-all ${timeError ? "border-destructive focus:border-destructive" : "border-border focus:border-primary"}`}
                 />
+                {timeError && (
+                  <p data-testid="text-med-time-error" className="text-[17px] font-semibold text-destructive mt-1.5 px-1">{timeError}</p>
+                )}
               </div>
-
-              {error && (
-                <p data-testid="text-med-form-error" className="text-[18px] font-semibold text-destructive px-1">
-                  {error}
-                </p>
-              )}
 
               <div className="flex gap-3 pt-2">
                 <button
