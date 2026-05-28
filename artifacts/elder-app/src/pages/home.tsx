@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { Phone, Pill, AlertTriangle, Lightbulb, Sun, Moon, Cloud, Heart } from "lucide-react";
+import { Phone, Pill, AlertTriangle, Lightbulb, Sun, Moon, Cloud } from "lucide-react";
+import { WeatherCard } from "@/components/WeatherCard";
 
 export default function HomePage() {
   const [time, setTime] = useState(new Date());
@@ -97,12 +98,7 @@ export default function HomePage() {
         </Link>
       </div>
 
-      <div className="mt-8 bg-primary/5 rounded-3xl p-6 flex items-center gap-4">
-        <Heart className="text-primary shrink-0" size={32} />
-        <p className="text-[20px] font-medium text-primary leading-tight">
-          Everything is looking good today. You have 2 medication reminders coming up.
-        </p>
-      </div>
+      <WeatherCard />
     </div>
   );
 }
