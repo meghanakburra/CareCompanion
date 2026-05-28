@@ -48,6 +48,37 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+  /* ── Wellness Palette custom tokens ── */
+
+  /* Mint Green — success states, call buttons */
+  --color-mint-50:  #f0fdf9;
+  --color-mint-100: #ccfbee;
+  --color-mint-200: #9af6db;
+  --color-mint-300: #5ee9c3;
+  --color-mint-500: #22c48a;
+  --color-mint-600: #17a878;
+  --color-mint-700: #138a64;
+  --color-mint-800: #0e6b4e;
+  --color-mint-900: #094d38;
+
+  /* Pastel Blue — texting features */
+  --color-sky-blue-50:  #eff7ff;
+  --color-sky-blue-100: #dbeeff;
+  --color-sky-blue-200: #b5dcff;
+  --color-sky-blue-500: #4a90d9;
+  --color-sky-blue-600: #3a7dc5;
+  --color-sky-blue-700: #2b6aad;
+
+  /* Coral Crimson — SOS/emergency */
+  --color-coral-50:  #fff2f1;
+  --color-coral-100: #ffe2e0;
+  --color-coral-200: #ffc5c1;
+  --color-coral-400: #f07470;
+  --color-coral-500: #e8453c;
+  --color-coral-600: #d43830;
+  --color-coral-700: #b52c25;
+  --color-coral-800: #8a1f1a;
 }
 
 :root {
@@ -57,79 +88,72 @@
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  /* Warm cream/ivory background */
-  --background: 40 33% 98%;
-  /* Deep Navy text */
-  --foreground: 208 66% 17%;
-  
-  --border: 40 10% 85%;
+  /* Warm cream background */
+  --background: 36 30% 97%;
+  /* Slate Navy text */
+  --foreground: 213 55% 18%;
 
-  /* White/cream cards */
+  --border: 36 12% 84%;
+
+  /* White cards */
   --card: 0 0% 100%;
-  --card-foreground: 208 66% 17%;
-  --card-border: 40 10% 90%;
+  --card-foreground: 213 55% 18%;
+  --card-border: 36 12% 90%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 208 66% 17%;
-  --popover-border: 40 10% 90%;
+  --popover-foreground: 213 55% 18%;
+  --popover-border: 36 12% 90%;
 
-  /* Deep Navy */
-  --primary: 208 66% 17%;
-  --primary-foreground: 40 33% 98%;
+  /* Slate Navy — primary */
+  --primary: 213 55% 22%;
+  --primary-foreground: 36 30% 97%;
 
-  /* Soft sage/teal or softer navy */
-  --secondary: 208 30% 90%;
-  --secondary-foreground: 208 66% 17%;
+  /* Soft blue-slate secondary */
+  --secondary: 213 30% 90%;
+  --secondary-foreground: 213 55% 22%;
 
-  --muted: 40 10% 92%;
-  --muted-foreground: 208 20% 40%; /* High contrast */
+  --muted: 36 12% 92%;
+  --muted-foreground: 213 22% 42%;
 
   /* Warm gold accent */
-  --accent: 46 65% 52%;
-  --accent-foreground: 208 66% 17%;
+  --accent: 43 68% 52%;
+  --accent-foreground: 213 55% 18%;
 
-  /* Deep warm red for emergency */
-  --destructive: 350 64% 33%;
-  --destructive-foreground: 40 33% 98%;
+  /* Coral Crimson — emergency/SOS */
+  --destructive: 4 76% 52%;
+  --destructive-foreground: 0 0% 100%;
 
-  --input: 40 10% 80%;
-  --ring: 208 66% 17%;
+  --input: 36 12% 82%;
+  --ring: 213 55% 22%;
 
   --app-font-sans: 'Outfit', sans-serif;
   --app-font-serif: Georgia, serif;
   --app-font-mono: Menlo, monospace;
-  --radius: 1rem; 
-  
+  --radius: 1rem;
+
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
   --sidebar-accent: var(--accent);
   --sidebar-accent-foreground: var(--accent-foreground);
   --sidebar-ring: var(--ring);
 
-  --shadow-2xs: 0px 2px 0px 0px hsl(208 66% 17% / 0.05);
-  --shadow-xs: 0px 2px 0px 0px hsl(208 66% 17% / 0.05);
-  --shadow-sm: 0px 2px 0px 0px hsl(208 66% 17% / 0.05), 0px 1px 2px -1px hsl(208 66% 17% / 0.05);
-  --shadow: 0px 2px 0px 0px hsl(208 66% 17% / 0.05), 0px 1px 2px -1px hsl(208 66% 17% / 0.05);
-  --shadow-md: 0px 2px 0px 0px hsl(208 66% 17% / 0.05), 0px 2px 4px -1px hsl(208 66% 17% / 0.05);
-  --shadow-lg: 0px 2px 0px 0px hsl(208 66% 17% / 0.05), 0px 4px 6px -1px hsl(208 66% 17% / 0.05);
-  --shadow-xl: 0px 2px 0px 0px hsl(208 66% 17% / 0.05), 0px 8px 10px -1px hsl(208 66% 17% / 0.05);
-  --shadow-2xl: 0px 2px 0px 0px hsl(208 66% 17% / 0.05);
+  --shadow-2xs: 0px 2px 0px 0px hsl(213 55% 22% / 0.05);
+  --shadow-xs:  0px 2px 0px 0px hsl(213 55% 22% / 0.05);
+  --shadow-sm:  0px 2px 0px 0px hsl(213 55% 22% / 0.05), 0px 1px 2px -1px hsl(213 55% 22% / 0.05);
+  --shadow:     0px 2px 0px 0px hsl(213 55% 22% / 0.05), 0px 1px 2px -1px hsl(213 55% 22% / 0.05);
+  --shadow-md:  0px 2px 0px 0px hsl(213 55% 22% / 0.05), 0px 2px 4px -1px hsl(213 55% 22% / 0.05);
+  --shadow-lg:  0px 2px 0px 0px hsl(213 55% 22% / 0.05), 0px 4px 6px -1px hsl(213 55% 22% / 0.05);
+  --shadow-xl:  0px 2px 0px 0px hsl(213 55% 22% / 0.05), 0px 8px 10px -1px hsl(213 55% 22% / 0.05);
+  --shadow-2xl: 0px 2px 0px 0px hsl(213 55% 22% / 0.05);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 
-  --sidebar-primary-border: hsl(var(--sidebar-primary));
   --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-  --sidebar-accent-border: hsl(var(--sidebar-accent));
-  --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-  --primary-border: hsl(var(--primary));
-  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-  --secondary-border: hsl(var(--secondary));
-  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-  --muted-border: hsl(var(--muted));
-  --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-  --accent-border: hsl(var(--accent));
-  --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-  --destructive-border: hsl(var(--destructive));
+  --sidebar-accent-border:  hsl(from hsl(var(--sidebar-accent))  h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --primary-border:     hsl(from hsl(var(--primary))     h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --secondary-border:   hsl(from hsl(var(--secondary))   h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --muted-border:       hsl(from hsl(var(--muted))       h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --accent-border:      hsl(from hsl(var(--accent))      h s calc(l + var(--opaque-button-border-intensity)) / alpha);
   --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
 }
 
@@ -140,28 +164,27 @@
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
 
-  /* Warm cream/ivory background */
-  --background: 40 33% 98%;
-  --foreground: 208 66% 17%;
-  --border: 40 10% 85%;
+  --background: 36 30% 97%;
+  --foreground: 213 55% 18%;
+  --border: 36 12% 84%;
   --card: 0 0% 100%;
-  --card-foreground: 208 66% 17%;
-  --card-border: 40 10% 90%;
+  --card-foreground: 213 55% 18%;
+  --card-border: 36 12% 90%;
   --popover: 0 0% 100%;
-  --popover-foreground: 208 66% 17%;
-  --popover-border: 40 10% 90%;
-  --primary: 208 66% 17%;
-  --primary-foreground: 40 33% 98%;
-  --secondary: 208 30% 90%;
-  --secondary-foreground: 208 66% 17%;
-  --muted: 40 10% 92%;
-  --muted-foreground: 208 20% 40%;
-  --accent: 46 65% 52%;
-  --accent-foreground: 208 66% 17%;
-  --destructive: 350 64% 33%;
-  --destructive-foreground: 40 33% 98%;
-  --input: 40 10% 80%;
-  --ring: 208 66% 17%;
+  --popover-foreground: 213 55% 18%;
+  --popover-border: 36 12% 90%;
+  --primary: 213 55% 22%;
+  --primary-foreground: 36 30% 97%;
+  --secondary: 213 30% 90%;
+  --secondary-foreground: 213 55% 22%;
+  --muted: 36 12% 92%;
+  --muted-foreground: 213 22% 42%;
+  --accent: 43 68% 52%;
+  --accent-foreground: 213 55% 18%;
+  --destructive: 4 76% 52%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 36 12% 82%;
+  --ring: 213 55% 22%;
 }
 
 @layer base {

@@ -58,7 +58,7 @@ export default function HomePage() {
           className="flex flex-col items-center justify-center p-6 bg-white border-2 border-border/50 rounded-3xl shadow-sm hover:border-primary/30 hover:shadow-md transition-all active:scale-95 group"
           data-testid="tile-call"
         >
-          <div className="bg-blue-50 text-blue-600 p-4 rounded-full mb-4 group-hover:bg-blue-100 transition-colors">
+          <div className="bg-sky-blue-50 text-sky-blue-600 p-4 rounded-full mb-4 group-hover:bg-sky-blue-100 transition-colors">
             <Phone size={40} />
           </div>
           <span className="text-[22px] font-bold text-primary text-center leading-tight">Call<br/>Family</span>
@@ -69,7 +69,7 @@ export default function HomePage() {
           className="flex flex-col items-center justify-center p-6 bg-white border-2 border-border/50 rounded-3xl shadow-sm hover:border-primary/30 hover:shadow-md transition-all active:scale-95 group"
           data-testid="tile-meds"
         >
-          <div className="bg-emerald-50 text-emerald-600 p-4 rounded-full mb-4 group-hover:bg-emerald-100 transition-colors">
+          <div className="bg-mint-50 text-mint-600 p-4 rounded-full mb-4 group-hover:bg-mint-100 transition-colors">
             <Pill size={40} />
           </div>
           <span className="text-[22px] font-bold text-primary text-center leading-tight">Pills &<br/>Meds</span>
@@ -88,7 +88,7 @@ export default function HomePage() {
 
         <Link 
           href="/emergency" 
-          className="flex flex-col items-center justify-center p-6 bg-rose-50 border-2 border-destructive/20 rounded-3xl shadow-sm hover:border-destructive/40 hover:shadow-md transition-all active:scale-95 group"
+          className="flex flex-col items-center justify-center p-6 bg-coral-50 border-2 border-destructive/20 rounded-3xl shadow-sm hover:border-destructive/40 hover:shadow-md transition-all active:scale-95 group"
           data-testid="tile-emergency"
         >
           <div className="bg-destructive text-white p-4 rounded-full mb-4 group-hover:bg-destructive/90 transition-colors">

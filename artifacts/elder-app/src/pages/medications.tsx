@@ -3,11 +3,11 @@ import { Pill, Check, Clock, Plus, X, Trash2 } from "lucide-react";
 import { useVoiceGuide } from "@/lib/voice-guide";
 
 const MED_COLORS = [
-  "bg-blue-100 text-blue-800 border-blue-200",
+  "bg-sky-blue-100 text-sky-blue-700 border-sky-blue-200",
   "bg-purple-100 text-purple-800 border-purple-200",
   "bg-amber-100 text-amber-800 border-amber-200",
-  "bg-emerald-100 text-emerald-800 border-emerald-200",
-  "bg-rose-100 text-rose-800 border-rose-200",
+  "bg-mint-100 text-mint-800 border-mint-200",
+  "bg-coral-100 text-coral-700 border-coral-200",
   "bg-teal-100 text-teal-800 border-teal-200",
 ];
 
@@ -295,7 +295,7 @@ export default function MedicationsPage() {
 
         {completed.length > 0 && (
           <section>
-            <h2 className="text-[22px] font-bold text-emerald-700 mb-4 flex items-center gap-2">
+            <h2 className="text-[22px] font-bold text-mint-700 mb-4 flex items-center gap-2">
               <Check size={26} />
               Already Taken
             </h2>
@@ -305,27 +305,27 @@ export default function MedicationsPage() {
                   key={med.id}
                   data-testid={`card-med-taken-${med.id}`}
                   onClick={() => voiceEnabled && speak(`${med.name}, ${med.dosage}. Already taken at ${med.time}.`)}
-                  className={`bg-gradient-to-br from-emerald-50 to-emerald-50/30 rounded-3xl p-5 border-2 flex items-center gap-4 opacity-80 transition-all duration-200 ${voiceEnabled ? "border-emerald-300 cursor-pointer active:scale-[0.98]" : "border-emerald-100"}`}
+                  className={`bg-gradient-to-br from-mint-50 to-mint-50/30 rounded-3xl p-5 border-2 flex items-center gap-4 opacity-80 transition-all duration-200 ${voiceEnabled ? "border-mint-300 cursor-pointer active:scale-[0.98]" : "border-mint-100"}`}
                 >
-                  <div className="p-4 rounded-2xl border-2 bg-emerald-100 text-emerald-700 border-emerald-200 shrink-0">
+                  <div className="p-4 rounded-2xl border-2 bg-mint-100 text-mint-700 border-mint-200 shrink-0">
                     <Pill size={34} />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h3 className="text-[22px] font-bold text-emerald-900 truncate line-through">{med.name}</h3>
-                    <div className="text-[17px] font-bold text-emerald-700 mt-1">Taken at {med.time}</div>
+                    <h3 className="text-[22px] font-bold text-mint-900 truncate line-through">{med.name}</h3>
+                    <div className="text-[17px] font-bold text-mint-700 mt-1">Taken at {med.time}</div>
                   </div>
                   <div className="flex flex-col items-center gap-2 shrink-0">
                     <button
                       onClick={() => handleDelete(med.id)}
                       data-testid={`button-delete-taken-${med.id}`}
                       aria-label={`Delete ${med.name}`}
-                      className="w-9 h-9 rounded-xl flex items-center justify-center text-emerald-400 hover:text-destructive hover:bg-destructive/10 active:scale-90 transition-all"
+                      className="w-9 h-9 rounded-xl flex items-center justify-center text-mint-400 hover:text-destructive hover:bg-destructive/10 active:scale-90 transition-all"
                     >
                       <Trash2 size={18} />
                     </button>
                     <button
                       onClick={() => toggleTaken(med.id)}
-                      className="w-[68px] h-[68px] rounded-full bg-emerald-100 text-emerald-700 flex flex-col items-center justify-center active:scale-95 transition-all"
+                      className="w-[68px] h-[68px] rounded-full bg-mint-100 text-mint-700 flex flex-col items-center justify-center active:scale-95 transition-all"
                       data-testid={`button-undo-${med.id}`}
                       aria-label={`Undo taking ${med.name}`}
                     >

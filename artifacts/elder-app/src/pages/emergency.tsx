@@ -2,9 +2,9 @@ import { useState, useEffect, useRef } from "react";
 import { AlertTriangle, Phone, Plus, X, Trash2, XCircle } from "lucide-react";
 
 const AVATAR_COLORS = [
-  "bg-blue-100 text-blue-700",
+  "bg-sky-blue-100 text-sky-blue-700",
   "bg-pink-100 text-pink-700",
-  "bg-emerald-100 text-emerald-700",
+  "bg-mint-100 text-mint-700",
   "bg-purple-100 text-purple-700",
   "bg-orange-100 text-orange-700",
   "bg-teal-100 text-teal-700",
@@ -141,7 +141,7 @@ export default function EmergencyPage() {
 
           <div className="sos-pulse-bg fixed inset-0 z-[9999] flex flex-col items-center justify-center px-6">
             {/* Ripple + icon */}
-            <div className="sos-ring w-48 h-48 rounded-full bg-red-600 flex items-center justify-center mb-10">
+            <div className="sos-ring w-48 h-48 rounded-full bg-coral-500 flex items-center justify-center mb-10">
               <div className="sos-icon-pop flex flex-col items-center justify-center">
                 <AlertTriangle size={72} strokeWidth={2.5} className="text-white mb-1" />
                 <span className="text-[36px] font-black text-white tracking-widest leading-none">SOS</span>
@@ -149,16 +149,16 @@ export default function EmergencyPage() {
             </div>
 
             {/* Status text */}
-            <h1 className="text-[34px] font-black text-red-700 text-center leading-tight mb-3">
+            <h1 className="text-[34px] font-black text-coral-700 text-center leading-tight mb-3">
               Emergency Alert Active
             </h1>
-            <p className="text-[22px] font-semibold text-red-600/80 text-center mb-3">
+            <p className="text-[22px] font-semibold text-coral-600/80 text-center mb-3">
               Help has been notified.
             </p>
 
             {/* Timer */}
-            <div className="bg-white/70 border-2 border-red-200 rounded-2xl px-8 py-3 mb-12">
-              <span className="text-[22px] font-bold text-red-700 font-mono">
+            <div className="bg-white/70 border-2 border-coral-200 rounded-2xl px-8 py-3 mb-12">
+              <span className="text-[22px] font-bold text-coral-700 font-mono">
                 Alert active for {formatElapsed(elapsed)}
               </span>
             </div>
@@ -167,13 +167,13 @@ export default function EmergencyPage() {
             <button
               onClick={cancelAlert}
               data-testid="btn-cancel-alert"
-              className="w-full max-w-sm flex items-center justify-center gap-3 bg-white border-4 border-red-500 text-red-600 rounded-[2rem] py-6 text-[26px] font-black active:scale-95 transition-all shadow-xl"
+              className="w-full max-w-sm flex items-center justify-center gap-3 bg-white border-4 border-coral-500 text-coral-600 rounded-[2rem] py-6 text-[26px] font-black active:scale-95 transition-all shadow-xl"
             >
               <XCircle size={34} strokeWidth={2.5} />
               Cancel Alert
             </button>
 
-            <p className="text-[18px] text-red-400 font-medium mt-6 text-center">
+            <p className="text-[18px] text-coral-400 font-medium mt-6 text-center">
               Tap "Cancel Alert" only if this was a mistake.
             </p>
           </div>
@@ -248,7 +248,7 @@ export default function EmergencyPage() {
                     <a
                       href={`tel:${contact.phone}`}
                       data-testid={`button-emergency-call-${contact.id}`}
-                      className="w-14 h-14 rounded-2xl bg-emerald-500 text-white flex items-center justify-center active:scale-95 transition-transform shadow-md"
+                      className="w-14 h-14 rounded-2xl bg-mint-500 text-white flex items-center justify-center active:scale-95 transition-transform shadow-md"
                       aria-label={`Call ${contact.name}`}
                     >
                       <Phone size={26} fill="currentColor" />

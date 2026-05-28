@@ -38,7 +38,7 @@ const GENERAL_TIPS: Tip[] = [
     title: "Drink Water",
     content: "Drink a glass of water with every meal. Staying hydrated gives you more energy throughout the day.",
     icon: Droplets,
-    color: "text-blue-500 bg-blue-50",
+    color: "text-sky-blue-500 bg-sky-blue-50",
     personalized: false,
   },
   {
@@ -46,7 +46,7 @@ const GENERAL_TIPS: Tip[] = [
     title: "Gentle Movement",
     content: "Try to stand up and walk around the room during TV commercial breaks. Small steps add up!",
     icon: Activity,
-    color: "text-emerald-500 bg-emerald-50",
+    color: "text-mint-500 bg-mint-50",
     personalized: false,
   },
   {
@@ -108,7 +108,7 @@ function buildPersonalizedTips(meds: Medication[], contacts: Contact[]): Tip[] {
       title: `${med.name} Reminder`,
       content: `Don't forget your ${med.name} (${med.dosage}) scheduled for ${med.time}. Take it with a full glass of water.`,
       icon: Pill,
-      color: "text-emerald-600 bg-emerald-50",
+      color: "text-mint-600 bg-mint-50",
       personalized: true,
     });
   });
@@ -150,7 +150,7 @@ function buildPersonalizedTips(meds: Medication[], contacts: Contact[]): Tip[] {
       title: `Call ${contact.name}`,
       content: messages[i % messages.length],
       icon: Phone,
-      color: "text-blue-600 bg-blue-50",
+      color: "text-sky-blue-600 bg-sky-blue-50",
       personalized: true,
     });
   });
@@ -161,7 +161,7 @@ function buildPersonalizedTips(meds: Medication[], contacts: Contact[]): Tip[] {
       title: "Stay Connected",
       content: "Add family and friends to your Contacts list so you can call them quickly whenever you want to chat.",
       icon: Phone,
-      color: "text-blue-500 bg-blue-50",
+      color: "text-sky-blue-500 bg-sky-blue-50",
       personalized: false,
     });
   }

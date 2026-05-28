@@ -4,9 +4,9 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useVoiceGuide } from "@/lib/voice-guide";
 
 const AVATAR_COLORS = [
-  "bg-blue-100 text-blue-700",
+  "bg-sky-blue-100 text-sky-blue-700",
   "bg-pink-100 text-pink-700",
-  "bg-emerald-100 text-emerald-700",
+  "bg-mint-100 text-mint-700",
   "bg-purple-100 text-purple-700",
   "bg-orange-100 text-orange-700",
   "bg-teal-100 text-teal-700",
@@ -252,10 +252,10 @@ export default function CallPage() {
             {/* Sent confirmation */}
             {sent ? (
               <div className="flex flex-col items-center justify-center py-12 px-6 gap-4 animate-in fade-in zoom-in-95 duration-300">
-                <div className="w-20 h-20 rounded-full bg-emerald-100 flex items-center justify-center">
-                  <CheckCircle size={48} className="text-emerald-600" strokeWidth={2.5} />
+                <div className="w-20 h-20 rounded-full bg-mint-100 flex items-center justify-center">
+                  <CheckCircle size={48} className="text-mint-600" strokeWidth={2.5} />
                 </div>
-                <p className="text-[26px] font-black text-emerald-700 text-center">Message Sent Safely!</p>
+                <p className="text-[26px] font-black text-mint-700 text-center">Message Sent Safely!</p>
                 <p className="text-[18px] text-muted-foreground font-medium text-center">
                   Your message to {textContact.name} has been delivered.
                 </p>
@@ -299,7 +299,7 @@ export default function CallPage() {
                   disabled={!activeMessage}
                   className={`w-full flex items-center justify-center gap-3 rounded-2xl py-5 text-[22px] font-black transition-all active:scale-95 shadow-md ${
                     activeMessage
-                      ? "bg-emerald-500 text-white hover:bg-emerald-600"
+                      ? "bg-mint-500 text-white hover:bg-mint-600"
                       : "bg-muted text-muted-foreground cursor-not-allowed opacity-50"
                   }`}
                 >
@@ -328,17 +328,17 @@ export default function CallPage() {
           </p>
 
           {/* Demo seeder — lets users preview the call + text buttons instantly */}
-          <div className="w-full bg-blue-50 border-2 border-blue-200 rounded-3xl p-5">
-            <p className="text-[17px] font-bold text-blue-700 mb-1">Want to see the texting feature?</p>
-            <p className="text-[16px] text-blue-600/80 font-medium mb-4">
-              Load a demo contact to try the blue Text button.
+          <div className="w-full bg-sky-blue-50 border-2 border-sky-blue-200 rounded-3xl p-5">
+            <p className="text-[17px] font-bold text-sky-blue-700 mb-1">Want to see the texting feature?</p>
+            <p className="text-[16px] text-sky-blue-600/80 font-medium mb-4">
+              Load a demo contact to try the Text button.
             </p>
             <button
               onClick={() => {
                 const demo: Contact = { id: Date.now(), name: "Sarah Smith", relation: "Daughter", phone: "5551234567", colorIndex: 0 };
                 setContacts([demo]);
               }}
-              className="w-full bg-blue-500 text-white rounded-2xl py-4 text-[20px] font-bold active:scale-95 transition-transform"
+              className="w-full bg-sky-blue-500 text-white rounded-2xl py-4 text-[20px] font-bold active:scale-95 transition-transform"
             >
               Load Demo Contact
             </button>
@@ -381,7 +381,7 @@ export default function CallPage() {
                 onClick={e => { e.stopPropagation(); openTextModal(contact); }}
                 data-testid={`button-text-${contact.id}`}
                 aria-label={`Text ${contact.name}`}
-                className="w-14 h-14 rounded-2xl bg-blue-500 text-white flex items-center justify-center active:scale-95 transition-transform shadow-md"
+                className="w-14 h-14 rounded-2xl bg-sky-blue-500 text-white flex items-center justify-center active:scale-95 transition-transform shadow-md"
               >
                 <MessageSquare size={24} fill="currentColor" strokeWidth={1.5} />
               </button>
@@ -391,7 +391,7 @@ export default function CallPage() {
                 href={`tel:${contact.phone}`}
                 onClick={e => e.stopPropagation()}
                 data-testid={`button-call-${contact.id}`}
-                className="w-14 h-14 rounded-2xl bg-emerald-500 text-white flex items-center justify-center active:scale-95 transition-transform shadow-md"
+                className="w-14 h-14 rounded-2xl bg-mint-500 text-white flex items-center justify-center active:scale-95 transition-transform shadow-md"
                 aria-label={`Call ${contact.name}`}
               >
                 <Phone size={26} fill="currentColor" />

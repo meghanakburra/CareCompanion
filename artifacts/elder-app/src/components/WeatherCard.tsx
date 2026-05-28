@@ -137,10 +137,10 @@ export function WeatherCard() {
   return (
     <div
       data-testid="card-weather"
-      className={`mt-6 rounded-3xl border-2 shadow-sm overflow-hidden ${data.safe ? "bg-gradient-to-br from-emerald-50 to-teal-50 border-emerald-200" : "bg-gradient-to-br from-amber-50 to-orange-50 border-amber-200"}`}
+      className={`mt-6 rounded-3xl border-2 shadow-sm overflow-hidden ${data.safe ? "bg-gradient-to-br from-mint-50 to-sky-blue-50 border-mint-200" : "bg-gradient-to-br from-amber-50 to-orange-50 border-amber-200"}`}
     >
       {/* Safety Banner */}
-      <div className={`flex items-center gap-3 px-5 py-4 ${data.safe ? "bg-emerald-500" : "bg-amber-500"}`}>
+      <div className={`flex items-center gap-3 px-5 py-4 ${data.safe ? "bg-mint-500" : "bg-amber-500"}`}>
         {data.safe
           ? <CheckCircle size={28} className="text-white shrink-0" strokeWidth={2.5} />
           : <XCircle size={28} className="text-white shrink-0" strokeWidth={2.5} />}
@@ -151,7 +151,7 @@ export function WeatherCard() {
 
       {/* Details */}
       <div className="px-5 py-4 flex items-center gap-4">
-        <div className={`shrink-0 ${data.safe ? "text-emerald-600" : "text-amber-600"}`}>
+        <div className={`shrink-0 ${data.safe ? "text-mint-600" : "text-amber-600"}`}>
           {wmoIcon(data.code, "w-14 h-14")}
         </div>
 
@@ -170,7 +170,7 @@ export function WeatherCard() {
 
       {/* Reason */}
       <div className={`px-5 pb-4`}>
-        <p className={`text-[18px] font-semibold leading-snug ${data.safe ? "text-emerald-800" : "text-amber-900"}`}>
+        <p className={`text-[18px] font-semibold leading-snug ${data.safe ? "text-mint-800" : "text-amber-900"}`}>
           {data.reason}
         </p>
       </div>
