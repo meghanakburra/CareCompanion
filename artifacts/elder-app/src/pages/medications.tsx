@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Pill, Check, Clock, Plus, X, Trash2 } from "lucide-react";
+import { useVoiceGuide } from "@/lib/voice-guide";
 
 const MED_COLORS = [
   "bg-blue-100 text-blue-800 border-blue-200",
@@ -34,6 +35,7 @@ function saveMeds(meds: Medication[]) {
 }
 
 export default function MedicationsPage() {
+  const { voiceEnabled, speak } = useVoiceGuide();
   const [meds, setMeds] = useState<Medication[]>(loadMeds);
   const [showForm, setShowForm] = useState(false);
   const [name, setName] = useState("");
@@ -254,8 +256,9 @@ export default function MedicationsPage() {
               {pending.map(med => (
                 <div
                   key={med.id}
-                  className="bg-gradient-to-br from-white to-muted/20 rounded-3xl p-5 border-2 border-border/60 shadow-sm flex items-center gap-4 transition-all duration-200"
                   data-testid={`card-med-${med.id}`}
+                  onClick={() => voiceEnabled && speak(`Take ${med.name}, ${med.dosage}, at ${med.time}.`)}
+                  className={`bg-gradient-to-br from-white to-muted/20 rounded-3xl p-5 border-2 shadow-sm flex items-center gap-4 transition-all duration-200 ${voiceEnabled ? "border-primary/40 cursor-pointer active:scale-[0.98] hover:border-primary/60 hover:shadow-md" : "border-border/60"}`}
                 >
                   <div className={`p-4 rounded-2xl border-2 shrink-0 ${MED_COLORS[med.colorIndex % MED_COLORS.length]}`}>
                     <Pill size={34} />
@@ -300,8 +303,9 @@ export default function MedicationsPage() {
               {completed.map(med => (
                 <div
                   key={med.id}
-                  className="bg-gradient-to-br from-emerald-50 to-emerald-50/30 rounded-3xl p-5 border-2 border-emerald-100 flex items-center gap-4 opacity-80"
                   data-testid={`card-med-taken-${med.id}`}
+                  onClick={() => voiceEnabled && speak(`${med.name}, ${med.dosage}. Already taken at ${med.time}.`)}
+                  className={`bg-gradient-to-br from-emerald-50 to-emerald-50/30 rounded-3xl p-5 border-2 flex items-center gap-4 opacity-80 transition-all duration-200 ${voiceEnabled ? "border-emerald-300 cursor-pointer active:scale-[0.98]" : "border-emerald-100"}`}
                 >
                   <div className="p-4 rounded-2xl border-2 bg-emerald-100 text-emerald-700 border-emerald-200 shrink-0">
                     <Pill size={34} />

@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { Home, Phone, Pill, AlertTriangle, Lightbulb, ChevronLeft } from "lucide-react";
+import { Home, Phone, Pill, AlertTriangle, Lightbulb, ChevronLeft, Volume2, VolumeX } from "lucide-react";
+import { useVoiceGuide } from "@/lib/voice-guide";
 
 const PAGE_META: Record<string, { title: string }> = {
   "/call":        { title: "Contacts" },
@@ -13,6 +14,7 @@ export function Layout({ children }: { children: ReactNode }) {
   const [location, setLocation] = useLocation();
   const isHome = location === "/";
   const meta = PAGE_META[location];
+  const { voiceEnabled, toggleVoice } = useVoiceGuide();
 
   const navItems = [
     { href: "/",            label: "Home",  icon: Home },
@@ -48,8 +50,19 @@ export function Layout({ children }: { children: ReactNode }) {
             )}
           </div>
 
-          {/* Right spacer for visual balance */}
-          <div className="w-10 shrink-0" />
+          {/* Voice Guide toggle */}
+          <button
+            onClick={toggleVoice}
+            aria-label={voiceEnabled ? "Turn Voice Guide off" : "Turn Voice Guide on"}
+            title={voiceEnabled ? "Voice Guide: ON" : "Voice Guide: OFF"}
+            className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-all active:scale-90 ${
+              voiceEnabled
+                ? "bg-primary text-white shadow-md"
+                : "text-muted-foreground hover:bg-muted/60"
+            }`}
+          >
+            {voiceEnabled ? <Volume2 size={22} strokeWidth={2.5} /> : <VolumeX size={22} strokeWidth={2} />}
+          </button>
         </div>
       </header>
 

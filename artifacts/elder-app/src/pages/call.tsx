@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Phone, Plus, X, Trash2 } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { useVoiceGuide } from "@/lib/voice-guide";
 
 const AVATAR_COLORS = [
   "bg-blue-100 text-blue-700",
@@ -34,6 +35,7 @@ function saveContacts(contacts: Contact[]) {
 }
 
 export default function CallPage() {
+  const { voiceEnabled, speak } = useVoiceGuide();
   const [contacts, setContacts] = useState<Contact[]>(loadContacts);
   const [showForm, setShowForm] = useState(false);
   const [name, setName] = useState("");
@@ -224,7 +226,8 @@ export default function CallPage() {
           <div
             key={contact.id}
             data-testid={`card-contact-${contact.id}`}
-            className="bg-gradient-to-br from-white to-muted/20 rounded-3xl p-4 border-2 border-border/60 shadow-sm flex items-center gap-4 transition-all duration-200"
+            onClick={() => voiceEnabled && speak(`Call your ${contact.relation}, ${contact.name}. Phone number: ${contact.phone.replace(/(\d{3})(\d{3})(\d{4})/, "$1, $2, $3")}.`)}
+            className={`bg-gradient-to-br from-white to-muted/20 rounded-3xl p-4 border-2 shadow-sm flex items-center gap-4 transition-all duration-200 ${voiceEnabled ? "border-primary/40 cursor-pointer active:scale-[0.98] hover:border-primary/60 hover:shadow-md" : "border-border/60"}`}
           >
             <Avatar className={`w-[72px] h-[72px] border-4 border-white shadow-sm shrink-0 ${AVATAR_COLORS[contact.colorIndex % AVATAR_COLORS.length]}`}>
               <AvatarFallback className="text-3xl font-bold">
