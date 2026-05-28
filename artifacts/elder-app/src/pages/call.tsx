@@ -316,16 +316,33 @@ export default function CallPage() {
       {contacts.length === 0 && (
         <div
           data-testid="text-empty-contacts"
-          className="flex flex-col items-center justify-center text-center py-20 px-4"
+          className="flex flex-col items-center justify-center text-center py-12 px-4"
         >
           <div className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-6">
             <Phone size={44} className="text-primary/50" />
           </div>
-          <p className="text-[22px] font-semibold text-muted-foreground leading-relaxed">
+          <p className="text-[22px] font-semibold text-muted-foreground leading-relaxed mb-8">
             No contacts added yet.
             <br />
             Tap the button above to add your first contact!
           </p>
+
+          {/* Demo seeder — lets users preview the call + text buttons instantly */}
+          <div className="w-full bg-blue-50 border-2 border-blue-200 rounded-3xl p-5">
+            <p className="text-[17px] font-bold text-blue-700 mb-1">Want to see the texting feature?</p>
+            <p className="text-[16px] text-blue-600/80 font-medium mb-4">
+              Load a demo contact to try the blue Text button.
+            </p>
+            <button
+              onClick={() => {
+                const demo: Contact = { id: Date.now(), name: "Sarah Smith", relation: "Daughter", phone: "5551234567", colorIndex: 0 };
+                setContacts([demo]);
+              }}
+              className="w-full bg-blue-500 text-white rounded-2xl py-4 text-[20px] font-bold active:scale-95 transition-transform"
+            >
+              Load Demo Contact
+            </button>
+          </div>
         </div>
       )}
 
