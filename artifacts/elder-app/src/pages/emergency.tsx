@@ -1,7 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import { AlertTriangle, Phone, Plus, X, Trash2, XCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 const AVATAR_COLORS = [
   "bg-blue-100 text-blue-700",
@@ -356,37 +354,34 @@ export default function EmergencyPage() {
         </div>
       )}
 
-      {/* 911 Confirm Dialog */}
-      <Dialog open={showConfirm} onOpenChange={setShowConfirm}>
-        <DialogContent className="sm:max-w-md rounded-[2rem] p-8 bg-destructive border-none text-white">
-          <DialogHeader>
+      {/* 911 Confirm Modal */}
+      {showConfirm && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-6">
+          <div className="w-full max-w-sm bg-destructive rounded-[2rem] p-8 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
             <div className="mx-auto w-24 h-24 bg-white text-destructive rounded-full flex items-center justify-center mb-6">
               <AlertTriangle size={48} strokeWidth={3} />
             </div>
-            <DialogTitle className="text-4xl text-center text-white font-black mb-4">Call 911?</DialogTitle>
-            <DialogDescription className="text-[24px] text-center text-white/90 font-medium leading-snug">
+            <h2 className="text-[36px] font-black text-white text-center mb-4">Call 911?</h2>
+            <p className="text-[22px] text-white/90 font-medium text-center leading-snug mb-8">
               This will call emergency services immediately. Are you sure?
-            </DialogDescription>
-          </DialogHeader>
-          <div className="grid gap-4 mt-8">
-            <Button
-              size="lg"
-              className="h-[80px] text-[28px] font-bold rounded-2xl bg-white text-destructive hover:bg-gray-100"
-              onClick={activateAlert}
-            >
-              Yes, Call 911
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="h-[80px] text-[24px] font-bold rounded-2xl bg-transparent border-white text-white hover:bg-white/10 hover:text-white"
-              onClick={() => setShowConfirm(false)}
-            >
-              Cancel
-            </Button>
+            </p>
+            <div className="flex flex-col gap-4">
+              <button
+                onClick={activateAlert}
+                className="w-full h-[72px] text-[26px] font-bold rounded-2xl bg-white text-destructive active:scale-95 transition-transform shadow-md"
+              >
+                Yes, Call 911
+              </button>
+              <button
+                onClick={() => setShowConfirm(false)}
+                className="w-full h-[68px] text-[22px] font-bold rounded-2xl bg-transparent border-2 border-white text-white active:scale-95 transition-transform"
+              >
+                Cancel
+              </button>
+            </div>
           </div>
-        </DialogContent>
-      </Dialog>
+        </div>
+      )}
     </>
   );
 }
