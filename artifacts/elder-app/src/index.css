@@ -5,6 +5,45 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ─────────────────────────────────────────────
+   Custom wellness colour tokens (Tailwind v4)
+   A separate @theme block (no "inline") creates
+   real utility classes: bg-mint-*, text-coral-*
+   ───────────────────────────────────────────── */
+@theme {
+  /* Mint Green – call buttons, success, taken meds */
+  --color-mint-50:  #f0fdf9;
+  --color-mint-100: #ccfbee;
+  --color-mint-200: #9af6db;
+  --color-mint-300: #5ee9c3;
+  --color-mint-400: #2ed8a8;
+  --color-mint-500: #22c48a;
+  --color-mint-600: #17a878;
+  --color-mint-700: #138a64;
+  --color-mint-800: #0e6b4e;
+  --color-mint-900: #094d38;
+
+  /* Sky Blue – texting, message bubbles */
+  --color-sky-blue-50:  #eff7ff;
+  --color-sky-blue-100: #dbeeff;
+  --color-sky-blue-200: #b5dcff;
+  --color-sky-blue-300: #80c3ff;
+  --color-sky-blue-500: #4a90d9;
+  --color-sky-blue-600: #3a7dc5;
+  --color-sky-blue-700: #2b6aad;
+
+  /* Coral Crimson – SOS / emergency */
+  --color-coral-50:  #fff2f1;
+  --color-coral-100: #ffe2e0;
+  --color-coral-200: #ffc5c1;
+  --color-coral-300: #ff9e99;
+  --color-coral-400: #f07470;
+  --color-coral-500: #e8453c;
+  --color-coral-600: #d43830;
+  --color-coral-700: #b52c25;
+  --color-coral-800: #8a1f1a;
+}
+
 @theme inline {
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
@@ -48,51 +87,19 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-
-  /* ── Wellness Palette custom tokens ── */
-
-  /* Mint Green — success states, call buttons */
-  --color-mint-50:  #f0fdf9;
-  --color-mint-100: #ccfbee;
-  --color-mint-200: #9af6db;
-  --color-mint-300: #5ee9c3;
-  --color-mint-500: #22c48a;
-  --color-mint-600: #17a878;
-  --color-mint-700: #138a64;
-  --color-mint-800: #0e6b4e;
-  --color-mint-900: #094d38;
-
-  /* Pastel Blue — texting features */
-  --color-sky-blue-50:  #eff7ff;
-  --color-sky-blue-100: #dbeeff;
-  --color-sky-blue-200: #b5dcff;
-  --color-sky-blue-500: #4a90d9;
-  --color-sky-blue-600: #3a7dc5;
-  --color-sky-blue-700: #2b6aad;
-
-  /* Coral Crimson — SOS/emergency */
-  --color-coral-50:  #fff2f1;
-  --color-coral-100: #ffe2e0;
-  --color-coral-200: #ffc5c1;
-  --color-coral-400: #f07470;
-  --color-coral-500: #e8453c;
-  --color-coral-600: #d43830;
-  --color-coral-700: #b52c25;
-  --color-coral-800: #8a1f1a;
 }
 
 :root {
-  --button-outline: rgba(0,0,0, .10);
-  --badge-outline: rgba(0,0,0, .05);
+  --button-outline: rgba(0,0,0,.10);
+  --badge-outline: rgba(0,0,0,.05);
   --opaque-button-border-intensity: -8;
-  --elevate-1: rgba(0,0,0, .03);
-  --elevate-2: rgba(0,0,0, .08);
+  --elevate-1: rgba(0,0,0,.03);
+  --elevate-2: rgba(0,0,0,.08);
 
   /* Warm cream background */
   --background: 36 30% 97%;
   /* Slate Navy text */
   --foreground: 213 55% 18%;
-
   --border: 36 12% 84%;
 
   /* White cards */
@@ -104,11 +111,10 @@
   --popover-foreground: 213 55% 18%;
   --popover-border: 36 12% 90%;
 
-  /* Slate Navy — primary */
+  /* Slate Navy – primary */
   --primary: 213 55% 22%;
   --primary-foreground: 36 30% 97%;
 
-  /* Soft blue-slate secondary */
   --secondary: 213 30% 90%;
   --secondary-foreground: 213 55% 22%;
 
@@ -119,7 +125,7 @@
   --accent: 43 68% 52%;
   --accent-foreground: 213 55% 18%;
 
-  /* Coral Crimson — emergency/SOS */
+  /* Coral Crimson – destructive / SOS */
   --destructive: 4 76% 52%;
   --destructive-foreground: 0 0% 100%;
 
@@ -148,21 +154,21 @@
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 
-  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-  --sidebar-accent-border:  hsl(from hsl(var(--sidebar-accent))  h s calc(l + var(--opaque-button-border-intensity)) / alpha);
   --primary-border:     hsl(from hsl(var(--primary))     h s calc(l + var(--opaque-button-border-intensity)) / alpha);
   --secondary-border:   hsl(from hsl(var(--secondary))   h s calc(l + var(--opaque-button-border-intensity)) / alpha);
   --muted-border:       hsl(from hsl(var(--muted))       h s calc(l + var(--opaque-button-border-intensity)) / alpha);
   --accent-border:      hsl(from hsl(var(--accent))      h s calc(l + var(--opaque-button-border-intensity)) / alpha);
   --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --sidebar-accent-border:  hsl(from hsl(var(--sidebar-accent))  h s calc(l + var(--opaque-button-border-intensity)) / alpha);
 }
 
 .dark {
-  --button-outline: rgba(255,255,255, .10);
-  --badge-outline: rgba(255,255,255, .05);
+  --button-outline: rgba(255,255,255,.10);
+  --badge-outline: rgba(255,255,255,.05);
   --opaque-button-border-intensity: 9;
-  --elevate-1: rgba(255,255,255, .04);
-  --elevate-2: rgba(255,255,255, .09);
+  --elevate-1: rgba(255,255,255,.04);
+  --elevate-2: rgba(255,255,255,.09);
 
   --background: 36 30% 97%;
   --foreground: 213 55% 18%;
@@ -188,10 +194,108 @@
 }
 
 @layer base {
-  * {
-    @apply border-border;
+  * { @apply border-border; }
+  body { @apply font-sans antialiased bg-background text-foreground; }
+}
+
+/* ─────────────────────────────────────────────
+   Guaranteed wellness utility classes
+   (belt-and-suspenders: even if @theme scanning
+   misses a class, these raw rules always fire)
+   ───────────────────────────────────────────── */
+@layer utilities {
+  /* Mint – backgrounds */
+  .bg-mint-50  { background-color: #f0fdf9; }
+  .bg-mint-100 { background-color: #ccfbee; }
+  .bg-mint-200 { background-color: #9af6db; }
+  .bg-mint-500 { background-color: #22c48a; }
+  .bg-mint-600 { background-color: #17a878; }
+  .bg-mint-700 { background-color: #138a64; }
+
+  /* Mint – text */
+  .text-mint-400 { color: #2ed8a8; }
+  .text-mint-500 { color: #22c48a; }
+  .text-mint-600 { color: #17a878; }
+  .text-mint-700 { color: #138a64; }
+  .text-mint-800 { color: #0e6b4e; }
+  .text-mint-900 { color: #094d38; }
+
+  /* Mint – borders */
+  .border-mint-100 { border-color: #ccfbee; }
+  .border-mint-200 { border-color: #9af6db; }
+  .border-mint-300 { border-color: #5ee9c3; }
+
+  /* Mint – gradient stops */
+  .from-mint-50 {
+    --tw-gradient-from: #f0fdf9 var(--tw-gradient-from-position);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(240,253,249,0));
   }
-  body {
-    @apply font-sans antialiased bg-background text-foreground;
+  .to-mint-50 {
+    --tw-gradient-to: #f0fdf9 var(--tw-gradient-to-position);
   }
+  .to-mint-50\/30 {
+    --tw-gradient-to: rgba(240,253,249,.3) var(--tw-gradient-to-position);
+  }
+
+  /* Sky Blue – backgrounds */
+  .bg-sky-blue-50  { background-color: #eff7ff; }
+  .bg-sky-blue-100 { background-color: #dbeeff; }
+  .bg-sky-blue-200 { background-color: #b5dcff; }
+  .bg-sky-blue-500 { background-color: #4a90d9; }
+  .bg-sky-blue-600 { background-color: #3a7dc5; }
+
+  /* Sky Blue – text */
+  .text-sky-blue-500 { color: #4a90d9; }
+  .text-sky-blue-600 { color: #3a7dc5; }
+  .text-sky-blue-700 { color: #2b6aad; }
+
+  /* Sky Blue – opacity text */
+  .text-sky-blue-600\/80 { color: rgba(58,125,197,.8); }
+
+  /* Sky Blue – borders */
+  .border-sky-blue-100 { border-color: #dbeeff; }
+  .border-sky-blue-200 { border-color: #b5dcff; }
+
+  /* Sky Blue – gradient stops */
+  .from-sky-blue-50 {
+    --tw-gradient-from: #eff7ff var(--tw-gradient-from-position);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(239,247,255,0));
+  }
+  .to-sky-blue-50 {
+    --tw-gradient-to: #eff7ff var(--tw-gradient-to-position);
+  }
+
+  /* Coral – backgrounds */
+  .bg-coral-50  { background-color: #fff2f1; }
+  .bg-coral-100 { background-color: #ffe2e0; }
+  .bg-coral-200 { background-color: #ffc5c1; }
+  .bg-coral-500 { background-color: #e8453c; }
+  .bg-coral-600 { background-color: #d43830; }
+
+  /* Coral – text */
+  .text-coral-400 { color: #f07470; }
+  .text-coral-500 { color: #e8453c; }
+  .text-coral-600 { color: #d43830; }
+  .text-coral-700 { color: #b52c25; }
+
+  /* Coral – opacity text */
+  .text-coral-600\/80 { color: rgba(212,56,48,.8); }
+
+  /* Coral – borders */
+  .border-coral-200 { border-color: #ffc5c1; }
+  .border-coral-500 { border-color: #e8453c; }
+
+  /* Coral – gradient stops */
+  .from-coral-50 {
+    --tw-gradient-from: #fff2f1 var(--tw-gradient-from-position);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(255,242,241,0));
+  }
+
+  /* hover variants for key action buttons */
+  .hover\:bg-mint-600:hover  { background-color: #17a878; }
+  .hover\:bg-coral-600:hover { background-color: #d43830; }
+  .hover\:bg-sky-blue-600:hover { background-color: #3a7dc5; }
+
+  /* active states */
+  .active\:bg-mint-700:active  { background-color: #138a64; }
 }
