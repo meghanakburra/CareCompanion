@@ -1,278 +1,163 @@
-import { useState, useMemo } from "react";
-import {
-  Lightbulb, ChevronLeft, ChevronRight,
-  Droplets, Moon, Activity, Utensils,
-  Pill, Phone, Heart, Star,
-  Clock, Shield, Wind
-} from "lucide-react";
+import { useState } from "react";
+import { ChevronLeft, ChevronRight, Phone, Utensils, Shield, Heart, Smile, HelpCircle, Pill } from "lucide-react";
+import { useVoiceGuide } from "@/lib/voice-guide";
 
-type Medication = {
-  id: number;
-  name: string;
-  dosage: string;
-  time: string;
-  taken: boolean;
-  colorIndex: number;
-};
-
-type Contact = {
-  id: number;
-  name: string;
-  relation: string;
-  phone: string;
-  colorIndex: number;
-};
-
-type Tip = {
-  id: string;
+type TipItem = {
   title: string;
-  content: string;
-  icon: React.ElementType;
-  color: string;
-  personalized: boolean;
+  description: string;
+  icon: React.ReactNode;
+  iconColorClass: string;
 };
 
-const GENERAL_TIPS: Tip[] = [
+const TIPS_DATA: TipItem[] = [
   {
-    id: "g1",
+    title: "Stay Connected",
+    description: "Add family and friends to your Contacts list so you can call them quickly whenever you want to chat.",
+    icon: <Phone size={40} className="text-blue-600" />,
+    iconColorClass: "bg-blue-50 border-blue-100",
+  },
+  {
     title: "Drink Water",
-    content: "Drink a glass of water with every meal. Staying hydrated gives you more energy throughout the day.",
-    icon: Droplets,
-    color: "text-sky-blue-500 bg-sky-blue-50",
-    personalized: false,
+    description: "Keep a glass of water near your favorite chair. Taking small sips throughout the day helps keep your energy up.",
+    icon: <Utensils size={40} className="text-teal-600" />,
+    iconColorClass: "bg-teal-50 border-teal-100",
   },
   {
-    id: "g2",
-    title: "Gentle Movement",
-    content: "Try to stand up and walk around the room during TV commercial breaks. Small steps add up!",
-    icon: Activity,
-    color: "text-mint-500 bg-mint-50",
-    personalized: false,
+    title: "Stay Safe Indoors",
+    description: "When it is very hot outside, keep your blinds down and use fans or air conditioning to stay cool.",
+    icon: <Shield size={40} className="text-amber-600" />,
+    iconColorClass: "bg-amber-50 border-amber-100",
   },
   {
-    id: "g3",
-    title: "Restful Sleep",
-    content: "Avoid coffee or strong tea after 3 PM to help you sleep better tonight.",
-    icon: Moon,
-    color: "text-indigo-500 bg-indigo-50",
-    personalized: false,
+    title: "Daily Movement",
+    description: "Try doing some gentle stretches while sitting down or take a brief walk down the hallway to keep your joints happy.",
+    icon: <Heart size={40} className="text-rose-600" />,
+    iconColorClass: "bg-rose-50 border-rose-100",
   },
   {
-    id: "g4",
-    title: "Healthy Eating",
-    content: "Try adding a colourful fruit or vegetable to your next meal. Different colours mean more vitamins!",
-    icon: Utensils,
-    color: "text-orange-500 bg-orange-50",
-    personalized: false,
+    title: "Rest Well",
+    description: "Taking a short 20-minute rest in the afternoon can help refresh your mind and give you strength for the evening.",
+    icon: <Smile size={40} className="text-purple-600" />,
+    iconColorClass: "bg-purple-50 border-purple-100",
   },
   {
-    id: "g5",
-    title: "Mind & Memory",
-    content: "Reading a book, doing a puzzle, or writing a letter helps keep your mind sharp and active.",
-    icon: Lightbulb,
-    color: "text-amber-500 bg-amber-50",
-    personalized: false,
+    title: "Take Your Pills",
+    description: "Keep your medication organized in a daily pillbox, and set a regular routine so you never miss a dose.",
+    icon: <Pill size={40} className="text-emerald-600" />,
+    iconColorClass: "bg-emerald-50 border-emerald-100",
   },
   {
-    id: "g6",
-    title: "Fresh Air",
-    content: "Even opening a window for a few minutes can lift your mood and improve concentration.",
-    icon: Wind,
-    color: "text-sky-500 bg-sky-50",
-    personalized: false,
+    title: "Ask for Help",
+    description: "If you're unsure about how to use a feature on your phone, don't hesitate to ask a family member or friend to show you.",
+    icon: <HelpCircle size={40} className="text-indigo-600" />,
+    iconColorClass: "bg-indigo-50 border-indigo-100",
   },
   {
-    id: "g7",
-    title: "Heart Health",
-    content: "Deep, slow breaths for one minute can help lower blood pressure and calm your mind.",
-    icon: Heart,
-    color: "text-rose-500 bg-rose-50",
-    personalized: false,
+    title: "Active Brain",
+    description: "Try doing a crossword puzzle, reading a book, or playing a memory game today to give your mind a fun workout.",
+    icon: <Smile size={40} className="text-orange-600" />,
+    iconColorClass: "bg-orange-50 border-orange-100",
   },
   {
-    id: "g8",
-    title: "Stay Safe",
-    content: "Good lighting prevents falls. Make sure hallways and bathrooms are well lit, especially at night.",
-    icon: Shield,
-    color: "text-violet-500 bg-violet-50",
-    personalized: false,
-  },
+    title: "Secure Your Home",
+    description: "Make sure your hallways and walkways are clear of loose rugs or clutter so you can move around safely.",
+    icon: <Shield size={40} className="text-slate-600" />,
+    iconColorClass: "bg-slate-50 border-slate-100",
+  }
 ];
 
-function buildPersonalizedTips(meds: Medication[], contacts: Contact[]): Tip[] {
-  const tips: Tip[] = [];
-
-  meds.forEach((med) => {
-    tips.push({
-      id: `med-remind-${med.id}`,
-      title: `${med.name} Reminder`,
-      content: `Don't forget your ${med.name} (${med.dosage}) scheduled for ${med.time}. Take it with a full glass of water.`,
-      icon: Pill,
-      color: "text-mint-600 bg-mint-50",
-      personalized: true,
-    });
-  });
-
-  if (meds.length >= 2) {
-    tips.push({
-      id: "med-multi",
-      title: "Managing Multiple Medications",
-      content: `You have ${meds.length} medications to take. A small pill organiser can help you keep track of what you've already taken each day.`,
-      icon: Clock,
-      color: "text-teal-600 bg-teal-50",
-      personalized: true,
-    });
-  }
-
-  if (meds.length >= 1) {
-    tips.push({
-      id: "med-water",
-      title: "Medication & Water",
-      content: "Always take your medications with a full glass of water — it helps your body absorb them properly and protects your stomach.",
-      icon: Droplets,
-      color: "text-cyan-600 bg-cyan-50",
-      personalized: true,
-    });
-  }
-
-  const contactsWithoutEmergency = contacts.filter(c =>
-    c.relation?.toLowerCase() !== "emergency"
-  );
-
-  contactsWithoutEmergency.slice(0, 3).forEach((contact, i) => {
-    const messages = [
-      `Give ${contact.name} (${contact.relation}) a call today — staying in touch with loved ones is one of the best things you can do for your mood.`,
-      `When did you last speak with ${contact.name}? A short call to your ${contact.relation} can brighten both of your days!`,
-      `${contact.name} would love to hear from you. Regular chats with family and friends keep the mind and heart healthy.`,
-    ];
-    tips.push({
-      id: `contact-${contact.id}`,
-      title: `Call ${contact.name}`,
-      content: messages[i % messages.length],
-      icon: Phone,
-      color: "text-sky-blue-600 bg-sky-blue-50",
-      personalized: true,
-    });
-  });
-
-  if (contacts.length === 0) {
-    tips.push({
-      id: "contact-empty",
-      title: "Stay Connected",
-      content: "Add family and friends to your Contacts list so you can call them quickly whenever you want to chat.",
-      icon: Phone,
-      color: "text-sky-blue-500 bg-sky-blue-50",
-      personalized: false,
-    });
-  }
-
-  return tips;
-}
-
-export default function TipsPage() {
-  const meds: Medication[] = useMemo(() => {
-    try {
-      return JSON.parse(localStorage.getItem("carecompanion_meds_v1") ?? "[]");
-    } catch { return []; }
-  }, []);
-
-  const contacts: Contact[] = useMemo(() => {
-    try {
-      return JSON.parse(localStorage.getItem("carecompanion_contacts_v2") ?? "[]");
-    } catch { return []; }
-  }, []);
-
-  const allTips = useMemo(() => {
-    const personal = buildPersonalizedTips(meds, contacts);
-    return [...personal, ...GENERAL_TIPS];
-  }, [meds, contacts]);
-
+export default function DailyTipsPage() {
+  const { voiceEnabled, speak } = useVoiceGuide();
   const [currentIndex, setCurrentIndex] = useState(0);
-  const tip = allTips[currentIndex];
-  const Icon = tip.icon;
-  const personalCount = allTips.filter(t => t.personalized).length;
+  const currentTip = TIPS_DATA[currentIndex];
 
-  const nextTip = () => setCurrentIndex(prev => (prev + 1) % allTips.length);
-  const prevTip = () => setCurrentIndex(prev => (prev - 1 + allTips.length) % allTips.length);
+  const handleNext = () => {
+    const nextIndex = (currentIndex + 1) % TIPS_DATA.length;
+    setCurrentIndex(nextIndex);
+    if (voiceEnabled) speak(`${TIPS_DATA[nextIndex].title}. ${TIPS_DATA[nextIndex].description}`);
+  };
+
+  const handlePrev = () => {
+    const prevIndex = (currentIndex - 1 + TIPS_DATA.length) % TIPS_DATA.length;
+    setCurrentIndex(prevIndex);
+    if (voiceEnabled) speak(`${TIPS_DATA[prevIndex].title}. ${TIPS_DATA[prevIndex].description}`);
+  };
 
   return (
-    <div className="p-6 max-w-md mx-auto min-h-[calc(100dvh-88px)] flex flex-col animate-in fade-in duration-500">
-      <header className="mb-6 text-center">
-        <h1 className="text-3xl font-bold text-primary mb-2">Daily Tips</h1>
-        <p className="text-[19px] text-muted-foreground font-medium">
-          {personalCount > 0
-            ? `${personalCount} tip${personalCount !== 1 ? "s" : ""} personalised just for you.`
-            : "Simple ideas for a healthy day."}
+    <div className="p-6 max-w-md mx-auto min-h-[calc(100vh-60px)] flex flex-col justify-between items-center bg-slate-50/40">
+
+      {/* 💡 FIXED HEADER BLOCK */}
+      <header className="w-full text-center pt-2 pb-2 block">
+        <h1 className="text-[32px] font-black text-slate-900 tracking-tight">Daily Tips</h1>
+        <p className="text-[19px] text-slate-500 font-semibold mt-1">
+          Simple ideas for a healthy day.
         </p>
       </header>
 
-      <div className="flex-1 flex flex-col justify-center pb-12">
-        <div className="bg-white rounded-[2rem] p-8 border-2 border-border shadow-md relative">
-          <div className={`absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 rounded-full border-4 border-white shadow-sm flex items-center justify-center ${tip.color}`}>
-            <Icon size={40} strokeWidth={2.5} />
-          </div>
-
-          {tip.personalized && (
-            <div className="absolute top-4 right-4 flex items-center gap-1 bg-amber-50 border border-amber-200 text-amber-700 text-[14px] font-bold px-3 py-1 rounded-full">
-              <Star size={13} fill="currentColor" />
-              For You
-            </div>
-          )}
-
-          <div className="mt-10 text-center">
-            <h2 className="text-3xl font-bold text-primary mb-6">{tip.title}</h2>
-            <p className="text-[22px] leading-relaxed text-primary/80 font-medium">
-              {tip.content}
-            </p>
+      {/* 🃏 MAIN TIP CARD - mt-14 creates clean spacing down from the subtitle description */}
+      <main 
+        className={`w-full flex-1 grid grid-rows-[auto_1fr] items-center justify-items-center border-2 bg-white rounded-[2.5rem] px-8 pb-10 mt-14 mb-8 shadow-sm relative ${
+          voiceEnabled ? "border-primary/40 cursor-pointer" : "border-slate-100"
+        }`}
+      >
+        {/* 🔄 FIXED LOGO BADGE BLOCK */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+          <div className={`w-24 h-24 rounded-full border-4 border-white shadow-md flex items-center justify-center ${currentTip.iconColorClass}`}>
+            {currentTip.icon}
           </div>
         </div>
 
-        <div className="flex items-center justify-between mt-10 px-4">
-          <button
-            onClick={prevTip}
-            className="w-16 h-16 rounded-full bg-white border-2 border-border flex items-center justify-center text-primary active:scale-95 transition-all shadow-sm"
-            aria-label="Previous tip"
-          >
-            <ChevronLeft size={36} strokeWidth={3} />
-          </button>
+        {/* 🛡️ STABLE SPACE SHIELD */}
+        <div className="h-16 w-full row-start-1" aria-hidden="true" />
 
-          <div className="text-center">
-            <span className="text-[20px] font-bold text-muted-foreground">
-              {currentIndex + 1} of {allTips.length}
-            </span>
-            {tip.personalized && (
-              <p className="text-[14px] text-amber-600 font-semibold mt-0.5">Personalised</p>
-            )}
-          </div>
+        {/* 📋 INNER CONTENT VIEW */}
+        <div className="w-full flex flex-col items-center justify-center row-start-2 py-4">
+          <h2 className="text-[28px] font-black text-slate-800 text-center mb-4 leading-tight">
+            {currentTip.title}
+          </h2>
 
-          <button
-            onClick={nextTip}
-            className="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-white active:scale-95 transition-all shadow-md"
-            aria-label="Next tip"
-          >
-            <ChevronRight size={36} strokeWidth={3} />
-          </button>
+          <p className="text-[20px] font-bold text-slate-600 text-center leading-relaxed px-2">
+            {currentTip.description}
+          </p>
+        </div>
+      </main>
+
+      {/* 🧭 NAVIGATION FOOTER CONTROLS */}
+      <footer className="w-full flex flex-col gap-5 items-center pb-2">
+        <div className="flex gap-2.5 items-center h-2" aria-hidden="true">
+          {TIPS_DATA.map((_, idx) => (
+            <span 
+              key={idx}
+              className={`h-2.5 rounded-full transition-all duration-300 ${
+                idx === currentIndex ? "w-8 bg-slate-900" : "w-2.5 bg-slate-200"
+              }`}
+            />
+          ))}
         </div>
 
-        {allTips.length > 5 && (
-          <div className="flex justify-center gap-1.5 mt-6 flex-wrap px-4">
-            {allTips.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setCurrentIndex(i)}
-                aria-label={`Go to tip ${i + 1}`}
-                className={`rounded-full transition-all ${
-                  i === currentIndex
-                    ? "w-6 h-3 bg-primary"
-                    : allTips[i].personalized
-                    ? "w-3 h-3 bg-amber-400"
-                    : "w-3 h-3 bg-border"
-                }`}
-              />
-            ))}
-          </div>
-        )}
-      </div>
+        <div className="w-full flex items-center justify-between gap-4">
+          <button
+            onClick={handlePrev}
+            className="flex-1 h-[60px] flex items-center justify-center gap-1 border-2 border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-extrabold rounded-2xl text-[18px] active:scale-95 transition-transform"
+          >
+            <ChevronLeft size={20} />
+            Back
+          </button>
+
+          <span className="text-[17px] font-bold text-slate-400 min-w-[55px] text-center tabular-nums">
+            {currentIndex + 1} of {TIPS_DATA.length}
+          </span>
+
+          <button
+            onClick={handleNext}
+            className="flex-1 h-[60px] flex items-center justify-center gap-1 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-2xl text-[18px] active:scale-95 transition-transform"
+          >
+            Next
+            <ChevronRight size={20} />
+          </button>
+        </div>
+      </footer>
+
     </div>
   );
 }
