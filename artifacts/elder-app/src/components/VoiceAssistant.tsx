@@ -103,7 +103,7 @@ export default function VoiceAssistant() {
   return (
     <button
       onClick={startListening}
-      className={`fixed bottom-6 right-6 w-16 h-16 rounded-full shadow-xl flex items-center justify-center transition-all ${
+      className={`fixed bottom-6 right-6 z-50 w-16 h-16 rounded-full shadow-xl flex items-center justify-center transition-all ${
         listening
           ? "bg-red-600 animate-pulse"
           : "bg-blue-600 hover:scale-110"

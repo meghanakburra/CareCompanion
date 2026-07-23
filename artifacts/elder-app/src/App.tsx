@@ -10,6 +10,7 @@ import EmergencyPage from "@/pages/emergency";
 import CallPage from "@/pages/call";
 import TipsPage from "@/pages/tips";
 import { VoiceGuideProvider } from "@/lib/voice-guide";
+import VoiceAssistant from "@/components/VoiceAssistant";
 
 const queryClient = new QueryClient();
 
@@ -34,6 +35,7 @@ function App() {
       <VoiceGuideProvider>
         <TooltipProvider>
           <Router />
+          <VoiceAssistant />
           <Toaster />
         </TooltipProvider>
       </VoiceGuideProvider>
