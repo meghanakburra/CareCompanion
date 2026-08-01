@@ -11,6 +11,7 @@ import CallPage from "@/pages/call";
 import TipsPage from "@/pages/tips";
 import { VoiceGuideProvider } from "@/lib/voice-guide";
 import VoiceAssistant from "@/components/VoiceAssistant";
+import CaregiverPage from "@/pages/caregiver";
 
 const queryClient = new QueryClient();
 
@@ -23,6 +24,7 @@ function Router() {
         <Route path="/emergency" component={EmergencyPage} />
         <Route path="/call" component={CallPage} />
         <Route path="/tips" component={TipsPage} />
+        <Route path="/caregiver" component={CaregiverPage} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

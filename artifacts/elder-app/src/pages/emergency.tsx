@@ -52,6 +52,7 @@ export default function EmergencyPage() {
   const [nameError, setNameError] = useState("");
   const [relationError, setRelationError] = useState("");
   const [phoneError, setPhoneError] = useState("");
+  const emergencyLocation = localStorage.getItem("emergency_location");
 
   useEffect(() => {
     if (alertActive) {
@@ -66,6 +67,9 @@ export default function EmergencyPage() {
   function activateAlert() {
     setShowConfirm(false);
     setAlertActive(true);
+    setTimeout(() => {
+      window.location.href = "tel:911";
+    }, 1500);
   }
 
   function cancelAlert() {
@@ -187,7 +191,22 @@ export default function EmergencyPage() {
             Tap a button below to get help immediately.
           </p>
         </header>
+        {emergencyLocation && (
+          <div className="mb-6 bg-red-50 border border-red-300 rounded-xl p-4 text-center">
+            <p className="font-bold text-red-700">
+              Last Emergency Location
+            </p>
 
+            <a
+              href={emergencyLocation}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-600 underline break-all"
+            >
+              Open in Google Maps
+            </a>
+          </div>
+        )}
         {/* SOS Button */}
         <div className="flex justify-center mb-10">
           <button

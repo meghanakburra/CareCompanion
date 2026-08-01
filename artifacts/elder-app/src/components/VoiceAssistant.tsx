@@ -53,11 +53,13 @@ export default function VoiceAssistant() {
     const contacts = JSON.parse(stored);
 
     const contact = contacts.find((c: any) => {
-      const name = c.name.toLowerCase();
-      const relation = c.relation.toLowerCase();
+      const fullName = (c.name || "").toLowerCase();
+      const firstName = fullName.split(" ")[0];
+      const relation = (c.relation || "").toLowerCase();
 
       return (
-        command.includes(name) ||
+        command.includes(fullName) ||
+        command.includes(firstName) ||
         command.includes(relation)
       );
     });
@@ -69,6 +71,15 @@ export default function VoiceAssistant() {
   }
 
   function handleCommand(command: string) {
+    if (command.includes("home")) {
+      setLocation("/");
+      return;
+    }
+
+    if (command.includes("weather")) {
+      setLocation("/");
+      return;
+    }
 
     if (command.includes("medication") || command.includes("medicine")) {
       setLocation("/medications");
@@ -85,14 +96,15 @@ export default function VoiceAssistant() {
       return;
     }
 
-    if (command.includes("call")) {
-
-      // Try calling a saved contact first
+    if (
+      command.includes("call") ||
+      command.includes("dial") ||
+      command.includes("phone")
+    ) {
       if (callSavedContact(command)) {
         return;
       }
 
-      // Otherwise open the contacts page
       setLocation("/call");
       return;
     }
@@ -104,9 +116,7 @@ export default function VoiceAssistant() {
     <button
       onClick={startListening}
       className={`fixed bottom-6 right-6 z-50 w-16 h-16 rounded-full shadow-xl flex items-center justify-center transition-all ${
-        listening
-          ? "bg-red-600 animate-pulse"
-          : "bg-blue-600 hover:scale-110"
+        listening ? "bg-red-600 animate-pulse" : "bg-blue-600 hover:scale-110"
       } text-white`}
     >
       <Mic size={30} />

@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
 import { Phone, Pill, AlertTriangle, Lightbulb, Sun, Moon, Cloud, CheckCircle, Type, ShieldAlert, X, ChevronRight, Users, Heart, Plus } from "lucide-react";
 import { WeatherCard } from "@/components/WeatherCard";
-import VoiceAssistant from "@/components/VoiceAssistant";
 
 const CHECKIN_KEY = "carecompanion_checkin_v1";
 const LOG_KEY = "carecompanion_history_log_v1";
@@ -177,22 +176,66 @@ export default function HomePage() {
         setCountdown(prev => prev - 1);
       }, 1000);
     } else if (fallDetected && countdown === 0) {
+
+      getCurrentLocation();
+
       window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(new SpeechSynthesisUtterance("Dispatching emergency services immediately."));
+
+      window.speechSynthesis.speak(
+        new SpeechSynthesisUtterance(
+          "Emergency detected. Sharing GPS location with caregivers."
+        )
+      );
+
       setFallDetected(false);
-      setLocation("/emergency");
+
+      
     }
     return () => {
       if (countdownIntervalRef.current) clearTimeout(countdownIntervalRef.current);
     };
   }, [fallDetected, countdown, setLocation]);
 
+  function getCurrentLocation() {
+    if (!navigator.geolocation) {
+      alert("Geolocation is not supported.");
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const lat = position.coords.latitude;
+        const lng = position.coords.longitude;
+
+        const mapsLink = `https://www.google.com/maps?q=${lat},${lng}`;
+        localStorage.setItem("emergency_location", mapsLink);
+
+
+        alert(
+          "Emergency location has been generated and saved."
+        );
+
+        setLocation("/emergency");
+
+        
+      },
+      () => {
+        alert("Unable to retrieve your location.");
+      }
+    );
+  }
+  
   const triggerFallSimulation = () => {
+    
+
     window.speechSynthesis.cancel();
+
     const alertSpeech = new SpeechSynthesisUtterance(
       "Warning. Fall detected. Initiating automatic emergency response system in ten seconds. Tap cancel if you are safe."
     );
+
     window.speechSynthesis.speak(alertSpeech);
+
     setCountdown(10);
     setFallDetected(true);
   };
@@ -201,6 +244,8 @@ export default function HomePage() {
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(new SpeechSynthesisUtterance("Emergency standby canceled. Glad you are safe."));
     setFallDetected(false);
+    setCountdown(10);
+    
     if (countdownIntervalRef.current) clearTimeout(countdownIntervalRef.current);
   };
   function markReminderTaken() {
@@ -303,8 +348,8 @@ export default function HomePage() {
     const dLabel = formatDateLabel(now);
     const record: CheckInRecord = { date: todayDateKey(), timeLabel: tLabel };
     localStorage.setItem(CHECKIN_KEY, JSON.stringify(record));
-    const newHistoryItem: HistoryItem = { id: Math.random().toString(), dateLabel: dLabel, timeLabel: tLabel };
-    const updatedHistory = [newHistoryItem, ...history];
+    const newHistoryItem: HistoryItem = { id: crypto.randomUUID(), dateLabel: dLabel, timeLabel: tLabel };
+    const updatedHistory = [newHistoryItem, ...history].slice(0, 30);
     localStorage.setItem(LOG_KEY, JSON.stringify(updatedHistory));
     setHistory(updatedHistory);
     setCheckIn(record);
@@ -458,6 +503,32 @@ export default function HomePage() {
                 <ChevronRight size={16} className="text-slate-300" />
               </Link>
 
+              <Link
+                href="/caregiver"
+                className="flex items-center justify-between p-4 bg-white border border-slate-100 rounded-xl shadow-sm hover:shadow-md group"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="bg-purple-50 text-purple-600 p-2.5 rounded-lg shadow-inner">
+                    <Users size={22} />
+                  </div>
+
+                  <div className="text-left">
+                    <span className="block text-base font-bold text-slate-800 leading-tight">
+                      Caregiver Dashboard
+                    </span>
+
+                    <span className="text-xs text-slate-400">
+                      View live health updates
+                    </span>
+                  </div>
+                </div>
+
+                <ChevronRight
+                  size={16}
+                  className="text-slate-300"
+                />
+              </Link>
+              
               <Link href="/medications" className="flex items-center justify-between p-4 bg-white border border-slate-100 rounded-xl shadow-sm hover:shadow-md group">
                 <div className="flex items-center gap-3">
                   <div className="bg-emerald-50 text-emerald-600 p-2.5 rounded-lg shadow-inner"><Pill size={22} /></div>
